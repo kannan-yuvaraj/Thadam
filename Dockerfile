@@ -41,6 +41,8 @@ ENV HOME=/home/user \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONIOENCODING=utf-8 \
     MALLOC_ARENA_MAX=2 \
+    MALLOC_TRIM_THRESHOLD_=131072 \
+    ARROW_DEFAULT_MEMORY_POOL=system \
     MPLADS_OCR_ENGINES=rapidocr
 
 WORKDIR $HOME/app
@@ -78,10 +80,9 @@ RUN pip install --no-cache-dir --user --no-deps -e .
 # documents, and the OCR benchmark — they are created fresh, empty, at run time.
 COPY --chown=user data/artifacts/ ./data/artifacts/
 
-# Convert the case files to SQLite now. On a small host this takes minutes at start-up, and
-# the free plan has no disk, so it would be paid again after every sleep.
-RUN python -c "from mplads import config; from mplads.api.stores import CaseStore; assert len(CaseStore(config.ARTIFACTS))" \
- && rm data/artifacts/case_files.json
+# Turn the artifacts into files the service reads from disk as needed. Held in memory they
+# do not fit in 512 MB, and the free plan has no disk to keep them on between sleeps.
+RUN python -m mplads.api.prepare && rm data/artifacts/case_files.json
 
 # The Salesforce CRM mirror the Case Tracking screen reads.
 COPY --chown=user salesforce_export/ ./salesforce_export/

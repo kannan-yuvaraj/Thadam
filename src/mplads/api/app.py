@@ -36,7 +36,7 @@ from mplads.api import auth, guard
 from mplads.api.strings import UI
 from mplads.api import translations
 from mplads.api.audit import AuditLog
-from mplads.api.stores import CaseStore, DuplicateStore
+from mplads.api.stores import CaseStore, DuplicateStore, read_mapped
 from mplads.intelligence import assignment, calibration, dossier, targeting
 from mplads.api.auth import Principal, current_principal
 
@@ -228,8 +228,10 @@ class Store:
         return self._corpus
 
     def _load_corpus(self) -> None:
+        path = self._artifacts / "works_scored.parquet"
         if self._corpus is None:
-            path = self._artifacts / "works_scored.parquet"
+            self._corpus = read_mapped(self._artifacts / "corpus.arrow", path)
+        if self._corpus is None:
             if not path.exists():
                 self._corpus = pd.DataFrame(columns=self.CORPUS_COLUMNS)
             else:

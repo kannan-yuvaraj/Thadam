@@ -17,6 +17,7 @@ docs/data_profile.txt
 #   * not ours     — photographs and documents submitted by officers are evidence, and
 #                    publishing them is not a decision a .gitignore should make quietly.
 data/artifacts/*.sqlite
+data/artifacts/*.arrow
 data/artifacts/field_photos/
 data/artifacts/field_documents/
 data/artifacts/ocr_benchmark/

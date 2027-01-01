@@ -37,6 +37,28 @@ LOGGER = logging.getLogger(__name__)
 CASE_CACHE = 512
 
 
+def write_mapped(frame: pd.DataFrame, path: Path) -> None:
+    """Save a frame in the form `read_mapped` opens without loading it."""
+    import pyarrow as pa
+
+    table = pa.Table.from_pandas(frame, preserve_index=False).combine_chunks()
+    with pa.OSFile(str(path), "wb") as sink, pa.ipc.new_file(sink, table.schema) as writer:
+        writer.write_table(table)
+
+
+def read_mapped(path: Path, source: Path) -> pd.DataFrame | None:
+    """A frame `mplads.api.prepare` wrote, or None when there is none newer than its source.
+
+    Memory-mapped: text and numbers stay in the file, and the operating system fetches and
+    drops pages as they are used. On a 512 MB host that is what lets everything fit.
+    """
+    if not path.exists() or (source.exists() and path.stat().st_mtime < source.stat().st_mtime):
+        return None
+    import pyarrow as pa
+
+    return pa.ipc.open_file(pa.memory_map(str(path))).read_all().to_pandas(split_blocks=True)
+
+
 class CaseStore:
     """The case files, keyed by work reference, read from SQLite on demand.
 
@@ -199,6 +221,8 @@ class DuplicateStore:
         moment it runs, and that peak is what a 512 MB host dies on. The amount test is a
         ratio, so it is applied per batch afterwards, on rows the scan has already thinned.
         """
+        if self._concerning is None:
+            self._concerning = read_mapped(self._path.with_name("concerning.arrow"), self._path)
         if self._concerning is None:
             if self.empty:
                 self._concerning = pd.DataFrame()

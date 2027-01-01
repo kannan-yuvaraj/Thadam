@@ -85,6 +85,13 @@ def _haystack():
         return pd.Series(dtype=str)
     import pandas as pd
 
+    from mplads import config
+    from mplads.api.stores import read_mapped
+
+    ready = read_mapped(config.ARTIFACTS / "search.arrow", config.ARTIFACTS / "works_scored.parquet")
+    if ready is not None and len(ready) == len(frame):
+        return ready["text"]
+
     # Built in slices and stored Arrow-backed. Joining seven columns across all 210,993
     # rows at once allocates a fresh 211k-string column per column joined — seven live at
     # the peak — and the finished index costs 76 MB as Python objects against 30 MB as one
