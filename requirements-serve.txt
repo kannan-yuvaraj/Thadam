@@ -17,6 +17,8 @@ uvicorn[standard]>=0.29
 pydantic>=2.6
 python-multipart>=0.0.9
 PyJWT>=2.8
+# Imported at start-up by the PDF case report and the field day pack.
+fpdf2>=2.8
 
 # Optional and lazily imported — each degrades to a documented fallback if absent.
 #   anthropic              -> written briefings fall back to deterministic templates

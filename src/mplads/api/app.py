@@ -56,7 +56,7 @@ async def lifespan(_: FastAPI):
     # and the platform may give up waiting and call the deploy failed. So there it runs
     # behind the open port instead, and the first page in is the only slow one.
     if config.LOW_MEMORY:
-        threading.Thread(target=_warm_everything, name="warm", daemon=True).start()
+        threading.Thread(target=_warm_alone, name="warm", daemon=True).start()
         LOGGER.info("low-memory mode: warming behind the open port")
     else:
         _warm_everything()
@@ -223,6 +223,12 @@ class Store:
         once the repeated strings are categorical.
         """
         if self._corpus is None:
+            with _LOADING:
+                self._load_corpus()
+        return self._corpus
+
+    def _load_corpus(self) -> None:
+        if self._corpus is None:
             path = self._artifacts / "works_scored.parquet"
             if not path.exists():
                 self._corpus = pd.DataFrame(columns=self.CORPUS_COLUMNS)
@@ -247,7 +253,6 @@ class Store:
                 self._corpus = table.to_pandas(split_blocks=True, self_destruct=True)
                 del table
                 LOGGER.info("corpus loaded: %s works", f"{len(self._corpus):,}")
-        return self._corpus
 
     @property
     def plan_frame(self) -> pd.DataFrame:
@@ -284,9 +289,19 @@ class Store:
         return self._amounts
 
 
+#: `lru_cache` does not stop two first requests from loading at once, and on a 512 MB host
+#: two copies of the data is one too many.
+_LOADING = threading.RLock()
+
+
 @lru_cache(maxsize=1)
-def store() -> Store:
+def _store() -> Store:
     return Store(config.ARTIFACTS)
+
+
+def store() -> Store:
+    with _LOADING:
+        return _store()
 
 
 @lru_cache(maxsize=1)
@@ -329,7 +344,9 @@ def _scope(rows: list[dict], role: str | None, scope: str | None) -> list[dict]:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "leads": len(store().worklist), "version": app.version}
+    """Answers at once, even while the data is loading: a host restarts a service that doesn't."""
+    leads = len(_store().worklist) if _store.cache_info().currsize else None
+    return {"status": "ok", "leads": leads, "version": app.version}
 
 
 @app.get("/api/roles")
@@ -1004,6 +1021,15 @@ def _warm_everything() -> None:
     except Exception as exc:  # pragma: no cover - never block startup on a warm-up
         LOGGER.info("case bands not warmed (%s)", type(exc).__name__)
     _release_memory()
+
+
+def _warm_alone() -> None:
+    """Warm up while early visitors wait, rather than beside them doing the same work twice.
+
+    Measured with eight visitors during start-up: a 585 MB peak side by side.
+    """
+    with _LOADING:
+        _warm_everything()
 
 
 def _release_memory() -> None:

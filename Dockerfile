@@ -40,6 +40,7 @@ ENV HOME=/home/user \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONIOENCODING=utf-8 \
+    MALLOC_ARENA_MAX=2 \
     MPLADS_OCR_ENGINES=rapidocr
 
 WORKDIR $HOME/app
@@ -76,6 +77,11 @@ RUN pip install --no-cache-dir --user --no-deps -e .
 # .dockerignore keeps out the verification and audit databases, uploaded photos and
 # documents, and the OCR benchmark — they are created fresh, empty, at run time.
 COPY --chown=user data/artifacts/ ./data/artifacts/
+
+# Convert the case files to SQLite now. On a small host this takes minutes at start-up, and
+# the free plan has no disk, so it would be paid again after every sleep.
+RUN python -c "from mplads import config; from mplads.api.stores import CaseStore; assert len(CaseStore(config.ARTIFACTS))" \
+ && rm data/artifacts/case_files.json
 
 # The Salesforce CRM mirror the Case Tracking screen reads.
 COPY --chown=user salesforce_export/ ./salesforce_export/
