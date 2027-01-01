@@ -114,7 +114,7 @@ function ScrollReset() {
 function DocumentTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
-    const suite = "MPLADS eSAKSHI";
+    const suite = "Thadam, a student prototype";
     let name;
     if (pathname === "/") name = "Public Works Monitoring";
     else if (pathname === "/login") name = "Officer Sign-In";
@@ -192,6 +192,7 @@ function Shell() {
       <ScrollReset />
       <DocumentTitle />
 
+      <PrototypeNotice />
       <IdentityStrip />
       <Masthead
         utility={
@@ -254,7 +255,6 @@ function Shell() {
         </div>
       )}
 
-      <PrototypeNotice />
       <GovFooter />
     </div>
   );

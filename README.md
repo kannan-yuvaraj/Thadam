@@ -1,171 +1,167 @@
-# Thadam - (mplads -intel) 
+<p align="center">
+  <img src="docs/images/thadam.svg" width="100%" alt="Thadam. 2,10,993 public works. Which ones do you visit first? A trail picks out four dots from a large field. A student prototype, not a government website.">
+</p>
 
-AI-assisted forensic monitoring and decision support over MPLADS / eSAKSHI work-lifecycle
-data. It learns what normal work looks like across the national portfolio, compares each
-work against its true peers, predicts completion risk, detects behavioural change, fuses
-those signals into an explainable case file, and ranks case files by audit
-return-on-investment.
+<h3 align="center">India's MPs fund lakhs of local works. Nobody can visit them all. Thadam shows where to look first, and why.</h3>
 
-**SIH 2026 · PS 26102 (MoSPI) · Team Morior Invictus**
+<p align="center">
+  <a href="#play-you-are-the-auditor">Play the auditor</a> &nbsp;·&nbsp;
+  <a href="#what-it-does">What it does</a> &nbsp;·&nbsp;
+  <a href="#run-it">Run it</a> &nbsp;·&nbsp;
+  <a href="#good-to-know">Good to know</a>
+</p>
 
-> **This system produces investigation leads, never fraud verdicts.** There are no fraud
-> labels in MPLADS public data. Nothing here is a supervised fraud model and no output is a
-> fraud probability. Every case file ends in an action for a human to take.
+Every Member of Parliament can recommend roads, classrooms and water lines for their area, under a scheme called **MPLADS**. The records are public, but there are 2,10,993 of them, worth ₹11,565 crore.
 
-## Status
+Thadam reads every one, compares it with similar works, and hands an officer a short list with the reasons written in plain words.
 
-Phase 0 of 11 complete: repository bootstrap and data contract. The full README — with the
-architecture diagram, quickstart, and a results table drawn from real artifacts — is a
-Phase 11 deliverable.
+**It never says anyone did something wrong. It says "someone should go and check this one."**
 
-## Quickstart (development)
+![Thadam's home page. The heading reads: Public money, checked work by work.](docs/images/home.png)
 
-```bash
-python -m uv venv --python 3.11 .venv
-python -m uv pip install --python .venv/Scripts/python.exe -e ".[dev]"
-.venv/Scripts/python.exe -m mplads.cli paths
-.venv/Scripts/python.exe -m pytest
-```
+## Play: you are the auditor
 
-## Data
+You have **50 working days**. Pick a plan, then click it to see how you did.
 
-The supplied data package lives in `Dataset/` and is **not** committed. Our pipeline reads
-only the three eSAKSHI stage-wise CSVs in `Dataset/raw/`; everything else in that directory
-is a previous pipeline's derived output, used to cross-check our numbers and never as an
-input.
+<details>
+<summary>💰 <b>"I'll visit the most expensive works first."</b></summary>
+<br>
 
-Start with **[docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md)** — what the data actually
-contains, measured, including what must never be used and why.
+You reach **72 works** and cover **₹28.1 crore** of money at risk. You also made 38 separate trips. Most of your time went on travel.
+</details>
 
-## Documentation
+<details>
+<summary>🚨 <b>"I'll visit the riskiest-looking ones first."</b></summary>
+<br>
 
-| Document | Contents |
+You reach **94 works**, but cover only **₹3.7 crore**. Many risky works are small ones.
+</details>
+
+<details>
+<summary>🎲 <b>"I'll pick at random. That's fair."</b></summary>
+<br>
+
+Fair, yes. You reach **55 works** and cover **₹0.5 crore**.
+</details>
+
+<details>
+<summary>🧭 <b>"I'll let Thadam plan my route."</b></summary>
+<br>
+
+**100 works, 23 trips, ₹47.1 crore.** 🎉
+
+The trick: once you're at an office, checking a second work there takes far less time than travelling to a new one.
+</details>
+
+### Two trick questions
+
+<details>
+<summary>🤔 <b>A work cost exactly what was approved. Is that a good sign?</b></summary>
+<br>
+
+**It tells you nothing.** In this data, 98.35% of finished works show exactly the same two amounts. One is a copy of the other, so Thadam ignores it, and says so.
+</details>
+
+<details>
+<summary>👯 <b>Two works have the same description. Is somebody cheating?</b></summary>
+<br>
+
+**You can't tell from that.** They might be two halves of one road. Thadam puts them side by side and asks a person to decide.
+</details>
+
+## What it does
+
+| | |
 |---|---|
-| [CLAUDE.md](CLAUDE.md) | Standing context: constraints, conventions, layout, phase list |
-| [docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md) | Every column, the join key, orphan counts, the DO-NOT-USE list |
-| `docs/data_profile.txt` | Generated profile of every raw file |
-| [README_HF.md](README_HF.md) | HuggingFace Spaces version of this README |
+| 🔎 **Find** | Checks every work in five ways. When two or more agree that something is unusual, it goes on the list. |
+| 🧭 **Act** | Plans the visits: who goes where, on which day, with a printable pack to carry. |
+| ✅ **Check** | Shows how well it does, where it is weak, and what people found when they went. |
 
-## Setup (clone and run)
+It also has a map of India, a "look up my area" page for everyone, an assistant you can ask questions, and menus in 10 languages.
 
-### Prerequisites
+![The Visit Plan page. With 50 officer-days, it covers 100 works in 23 office visits.](docs/images/visit-plan.png)
 
-- Python 3.11+
-- Node.js 18+
-- Git LFS (for large dataset files)
+<details>
+<summary><b>See the map</b></summary>
+<br>
 
-### 1. Install Git LFS and pull dataset
+![A heat map of India, coloured by the share of works marked most urgent in each state](docs/images/map.png)
+</details>
 
-The dataset is committed via Git LFS (~500 MB download). After cloning:
+## Run it
 
-```bash
-git lfs install
-git lfs pull
-```
+You need two free programs: [Python](https://www.python.org/downloads/) 3.11 or newer, and [Node.js](https://nodejs.org) 18 or newer. When installing Python on Windows, tick **"Add python.exe to PATH"**.
 
-This pulls the large raw CSVs and the pre-computed embeddings cache (`desc_embeddings.npz`).
-Without this step, the files will be empty pointer stubs.
+**1. Download it.** On this page click the green **Code** button, then **Download ZIP** (about 140 MB). Unzip it.
 
-#### Verifying dataset integrity (defect-3 note)
+**2. Open a terminal in that folder.** On Windows, open the unzipped folder that has `README.md` in it, click the address bar, type `powershell` and press Enter.
 
-`Dataset/metadata/raw_sources.json` records the expected row count, byte size and
-SHA-256 for every raw source. **A plain `git clone` cannot verify these hashes**:
-until `git lfs pull` runs, the large files on disk are ~130-byte LFS pointer stubs,
-not the real data, so any hash you compute from them is a hash of the stub.
+**3. Type these lines**, one at a time. The first time takes a few minutes.
 
-After `git lfs pull` completes, verify with:
+<details open>
+<summary><b>🪟 Windows</b></summary>
+<br>
 
-```bash
-python - <<'EOF'
-import hashlib, json, os
-manifest = json.load(open("Dataset/metadata/raw_sources.json"))
-for src in manifest:
-    path = os.path.join("Dataset", src["file"])
-    h = hashlib.sha256(open(path, "rb").read()).hexdigest()
-    status = "OK" if h == src["sha256"] else f"MISMATCH (expected {src['sha256']})"
-    print(f"{status:10s} {src['file']}")
-EOF
-```
-
-All four sources should print `OK`. A `MISMATCH` means the file on disk differs from
-what the manifest declares — re-run `git lfs pull` before investigating anything else.
-Note the manifest hash covers the *raw* file as published by the upstream mirror;
-Git LFS stores the identical bytes, so the check works directly against the checked-out file.
-
-### 2. Python environment
-
-```bash
+```powershell
 python -m venv .venv
-# Windows
-.venv/Scripts/activate
-# macOS/Linux
-source .venv/bin/activate
-
-pip install -e ".[dev]"
-pip install fpdf2 python-multipart  # required for serving, not in pyproject.toml yet
+.venv\Scripts\python -m pip install -r requirements-serve.txt
+cd frontend
+npm install
+npm run build
+cd ..
+.venv\Scripts\python -m uvicorn mplads.api.app:app --app-dir src --port 8020
 ```
+</details>
 
-### 3. Build artifacts
+<details>
+<summary><b>🍎 Mac or 🐧 Linux</b></summary>
+<br>
 
 ```bash
-# Ingest the raw CSVs into a clean parquet
-python -m mplads.cli ingest
-
-# Train clustering / survival / anomaly models
-python -m mplads.train
-
-# Run the intelligence pipeline (case files, leads, audit plan)
-python -m mplads.pipeline
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-serve.txt
+cd frontend
+npm install
+npm run build
+cd ..
+.venv/bin/python -m uvicorn mplads.api.app:app --app-dir src --port 8020
 ```
+</details>
 
-### 4. Run the application
+**4. Open http://localhost:8020** 🎉 Keep the terminal open while you use it.
 
-```bash
-# Backend (FastAPI on port 8020)
-python -m uvicorn mplads.api.app:app --host 0.0.0.0 --port 8020 --reload
+**Next time**, you only need the last line.
 
-# Frontend (Vite dev server on port 4300)
-cd frontend && npm install && npm run dev
-```
+<details>
+<summary><b>🔑 Signing in</b> (optional)</summary>
+<br>
 
-Open **http://localhost:4300** in your browser.
+You can look at everything without an account. To record a site visit, use a demo account: **auditor**, password **mplads2026**. Choose **bihar** instead and you'll see only Bihar.
+</details>
 
-### Docker alternative
+<details>
+<summary><b>🩹 Something isn't working</b></summary>
+<br>
 
-```bash
-docker compose up --build
-```
+- **"python is not recognized":** install Python again and tick "Add python.exe to PATH".
+- **The page shows only text like `{"detail":"Not Found"}`:** the `npm run build` step was missed or failed. Run it again, then the last line.
+- **"Address already in use":** it's already running in another window, or change `8020` to `8021`.
+- **The very first page is slow:** it's getting 2 lakh records ready. After that it's quick.
+</details>
 
-## Architecture
+## Good to know
 
-| Layer | Technology |
-|---|---|
-| Data ingestion | pandas + custom normalisation pipeline |
-| Clustering | scikit-learn KMeans (8 archetypes) |
-| Survival analysis | lifelines Cox proportional hazards |
-| Anomaly detection | Isolation Forest |
-| Intelligence | 7-engine fusion (duplicates, completion risk, change points, etc.) |
-| Backend API | FastAPI + uvicorn |
-| Frontend | React 18 + Vite 5 |
-| Chat interface | Anthropic Claude (optional, requires API key) |
+- **It is a student project**, made for Smart India Hackathon 2026. It isn't a government website, and nothing in it is an official finding.
+- **It finds unusual, not guilty.** Nobody has ever marked which works were a problem, so no computer could honestly claim to detect fraud here.
+- **It misses things.** We hid 904 made-up problems in the data. It caught 69% of them.
+- **The records stop at 26 May 2026.** Anything newer isn't included.
+- **Don't use the demo accounts for real work.** Their password is printed on this page.
 
-## Key Results (on real data)
+<details>
+<summary><b>For developers</b></summary>
+<br>
 
-| Metric | Value |
-|---|---|
-| Raw work records | 210,993 |
-| Work stages (pre-norm) | 476,781 |
-| Case files generated | 38,674 |
-| HIGH audit leads | 4,524 |
-| Anomaly-flagged works | 4,220 |
-| Duplicate pairs flagged | 50,290 |
-| Cox C-index | 0.6759 |
-| KMeans silhouette | 0.0500 |
+Start with the [developer guide](docs/DEVELOPER_GUIDE.md). Then: [every screen explained](docs/SITE_GUIDE_PLAIN_ENGLISH.md), [the models in plain English](docs/MODELS_IN_PLAIN_ENGLISH.md), [what the data really contains](docs/DATA_CONTRACT.md), [putting it online](docs/DEPLOY_RENDER.md).
+</details>
 
-## Important Notes
-
-- This system produces **investigation leads, never fraud verdicts**.
-- There are no fraud labels in MPLADS public data — nothing here is a supervised fraud model.
-- Every case file ends in an action for a human to take.
-
-**SIH 2026 · PS 26102 (MoSPI) · Team Morior Invictus**
+<p align="center"><b>Team Morior Invictus</b> · Smart India Hackathon 2026 · Problem statement 26102</p>

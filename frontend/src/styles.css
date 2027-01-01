@@ -1391,7 +1391,7 @@ tbody tr:last-child td { border-bottom: none; }
 .gov-disclaimer {
   background: var(--saffron-soft);
   border-block: 1px solid #edd7b8;
-  color: #6b3b00; font-size: 11px; line-height: 1.65;
+  color: #6b3b00; font-size: 13px; line-height: 1.5;
   padding: 8px 20px; text-align: center;
 }
 .gov-disclaimer strong { color: #4a2900; }

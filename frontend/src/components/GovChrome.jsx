@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import Logo, { NationalLockup } from "./Logo.jsx";
+import Logo from "./Logo.jsx";
 import { IconContrast, IconExternal } from "./icons.jsx";
 import { useI18n } from "../I18nContext.jsx";
 import { SECTIONS, resolveRoute, sectionFor } from "../nav.js";
@@ -136,11 +136,9 @@ export function IdentityStrip() {
     <>
       <div className="gov-identity">
         <div className="gov-identity-inner">
-          <span className="goi">
-            <NationalLockup />
-          </span>
+          <span className="goi">{t("gov.event", "Smart India Hackathon 2026")}</span>
           <span className="sep" aria-hidden="true">|</span>
-          <span>{t("gov.ministry", "Ministry of Statistics and Programme Implementation")}</span>
+          <span>{t("gov.team", "Team Morior Invictus")}</span>
           <span className="gov-identity-right">
             <a href="https://www.india.gov.in/" target="_blank" rel="noopener noreferrer">
               {t("gov.nationalPortal", "National Portal of India")}
@@ -164,19 +162,18 @@ export function Masthead({ utility }) {
   return (
     <header className="gov-masthead">
       <div className="gov-masthead-inner">
-        <Link to="/" className="gov-emblem" aria-label={t("gov.home", "MPLADS eSAKSHI home")}>
+        <Link to="/" className="gov-emblem" aria-label={t("gov.homeLink", "Thadam home")}>
           <Logo size={44} />
         </Link>
 
         <div className="gov-lockup">
-          <div className="ministry-hi" lang="hi">सांख्यिकी और कार्यक्रम कार्यान्वयन मंत्रालय</div>
-          <div className="ministry-en">Ministry of Statistics &amp; Programme Implementation</div>
-          <div className="goi-line">{t("gov.goi", "Government of India")}</div>
+          <div className="ministry-en">Thadam</div>
+          <div className="goi-line">{t("gov.prototype", "Student prototype")}</div>
         </div>
 
         <div className="gov-scheme">
           <div className="scheme-name">
-            MPLADS<span className="dot" aria-hidden="true">·</span>eSAKSHI
+            {t("gov.about", "MPLADS works")}
           </div>
           <div className="scheme-sub">
             {t("gov.tagline", "Computer help for checking public works")

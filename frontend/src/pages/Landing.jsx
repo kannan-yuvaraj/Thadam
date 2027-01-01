@@ -31,7 +31,7 @@ export default function Landing() {
           <div className="dx-hero-copy">
             <span className="dx-kicker">
               <span className={"live-dot" + (busy ? " wait" : "")} aria-hidden="true" />
-              Ministry of Statistics &amp; Programme Implementation · MPLADS
+              Built on the public MPLADS record
             </span>
 
             <h1>Public money, checked work by work.</h1>

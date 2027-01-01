@@ -4,8 +4,7 @@
  * Use of the State Emblem of India is restricted by the State Emblem of India
  * (Prohibition of Improper Use) Act, 2005. We have no licensed asset and will not
  * draw an imitation of one, so this application does what a portal without the
- * asset should do: it states the national identity typographically (see
- * `NationalLockup` below) and uses a plain departmental seal for the scheme.
+ * asset should do: it uses a plain seal, and the header says this is a prototype.
  *
  * The seal is a struck-ring device — a ruled outer ring, a 24-point spoke course
  * reading as a chakra without reproducing one, and three ascending bars for the
@@ -52,21 +51,5 @@ export default function Logo({ size = 36, className = "", title = "MPLADS eSAKSH
       <rect x="21.75" y="21" width="4.5" height="10" fill="currentColor" opacity="0.75" />
       <rect x="27.5" y="16.5" width="4.5" height="14.5" fill="currentColor" />
     </svg>
-  );
-}
-
-/**
- * The national identity, set in type rather than drawn.
- *
- * Bilingual and in the conventional order — Devanagari above the English — which
- * is how it appears across india.gov.in and the ministry portals.
- */
-export function NationalLockup({ className = "" }) {
-  return (
-    <span className={className}>
-      <span lang="hi">भारत सरकार</span>
-      <span aria-hidden="true"> | </span>
-      <span lang="en">Government of India</span>
-    </span>
   );
 }
