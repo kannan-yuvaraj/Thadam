@@ -1,5 +1,7 @@
 # Putting the site online, free, on Render
 
+**Live since 1 January 2027: <https://thadam-xie2.onrender.com>.** `thadam.onrender.com` is a different, older service.
+
 The whole product — the React screens, the API, the 210,993 works and everything computed
 from them — runs as **one container at one address**. This is how to get that address.
 
@@ -38,7 +40,8 @@ When it finishes, the service page shows an address like
 `https://thadam.onrender.com`. **That is the site.** Open it, and sign in with
 `auditor` / `mplads2026` if you want to record a site verification.
 
-Every time you push to `main`, Render rebuilds and redeploys on its own.
+After you push to `main`, open the service and click *Manual Deploy → Deploy latest commit*.
+To have Render do it by itself, give it access to the repository under *Account Settings → GitHub*.
 
 ---
 
@@ -57,9 +60,10 @@ site verification recorded *through* the live site, and the audit-chain entry fo
 gone at the next restart. That is fine for a demonstration and not fine for a pilot; a
 pilot needs a paid disk, which is a setting, not a code change.
 
-**It has 512 MB of memory.** Fully warmed the service is about **430 MB**, so it fits — but
-it fits because it was made to. Two consequences are visible on the site and are stated on
-the screens themselves:
+**It has 512 MB of memory.** The big tables are prepared while the image is built
+(`python -m mplads.api.prepare`) and read from disk as needed, because held in memory they
+did not fit: the first deploy was stopped for using more than 512 MB. Two limits are visible
+on the site and are stated on the screens themselves:
 
 * **Photographs are read by RapidOCR, not Surya.** Surya is the better reader (93% against
   91% on our benchmark, and it survives motion blur where RapidOCR does not) but it needs a

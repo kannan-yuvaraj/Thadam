@@ -4,6 +4,10 @@
 
 <h3 align="center">India's MPs fund lakhs of local works. Nobody can visit them all. Thadam shows where to look first, and why.</h3>
 
+<h2 align="center"><a href="https://thadam-xie2.onrender.com">Try it now: thadam-xie2.onrender.com</a></h2>
+
+<p align="center">Nobody visited lately? Then it's asleep, and takes a minute or two to wake up.</p>
+
 <p align="center">
   <a href="#play-you-are-the-auditor">Play the auditor</a> &nbsp;·&nbsp;
   <a href="#what-it-does">What it does</a> &nbsp;·&nbsp;
@@ -155,6 +159,7 @@ You can look at everything without an account. To record a site visit, use a dem
 - **It finds unusual, not guilty.** Nobody has ever marked which works were a problem, so no computer could honestly claim to detect fraud here.
 - **It misses things.** We hid 904 made-up problems in the data. It caught 69% of them.
 - **The records stop at 26 May 2026.** Anything newer isn't included.
+- **The website forgets.** Anything you record on the [live site](https://thadam-xie2.onrender.com) disappears when it restarts, and it can't read uploaded documents.
 - **Don't use the demo accounts for real work.** Their password is printed on this page.
 
 <details>
