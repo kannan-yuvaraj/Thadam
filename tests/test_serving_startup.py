@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+import io
 import os
 import threading
 import time
 from pathlib import Path
 
 import pandas as pd
+import pytest
+from fastapi import HTTPException
+from PIL import Image
 
+from mplads import config, ocr
 from mplads.api import app as api
-from mplads.api import stores
+from mplads.api import guard, stores
 
 
 def test_the_pdf_library_is_in_the_serving_requirements():
@@ -52,3 +57,22 @@ def test_a_mapped_table_reads_back_the_same_and_expires_with_its_source(tmp_path
     pd.testing.assert_frame_equal(stores.read_mapped(mapped, source), frame, check_dtype=False)
     os.utime(source, (4_000_000_000, 4_000_000_000))
     assert stores.read_mapped(mapped, source) is None  # the source changed since
+
+
+def test_a_switched_off_reader_stays_off_when_asked_for_by_name(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "OCR_IMAGE_ENGINES", ("none",))
+    monkeypatch.setattr(ocr.ENGINES["rapidocr"], "available", lambda: True)
+    assert ocr.read(tmp_path / "board.png", prefer="rapidocr")["available"] is False
+
+
+def test_a_picture_that_opens_too_large_is_refused():
+    def png(side):
+        out = io.BytesIO()
+        Image.new("1", (side, side)).save(out, "PNG")
+        return out.getvalue()
+
+    guard._refuse_huge_picture(png(4_000))
+    guard._refuse_huge_picture(b"%PDF-1.7 not a picture")
+    with pytest.raises(HTTPException) as refused:
+        guard._refuse_huge_picture(png(6_000))
+    assert refused.value.status_code == 413

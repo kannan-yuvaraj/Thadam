@@ -65,9 +65,10 @@ pilot needs a paid disk, which is a setting, not a code change.
 did not fit: the first deploy was stopped for using more than 512 MB. Two limits are visible
 on the site and are stated on the screens themselves:
 
-* **Photographs are read by RapidOCR, not Surya.** Surya is the better reader (93% against
-  91% on our benchmark, and it survives motion blur where RapidOCR does not) but it needs a
-  GPU and a 1.5 GB model. The Camera panel names the reader it used.
+* **Photographs are not read.** Even the small reader, RapidOCR, took the live service past
+  512 MB on a single picture and stopped it for everybody. The screens ask for the work number
+  instead; spotting a photograph that was used before still works. To show a judge a board
+  being read, run the program on a laptop.
 * **Documents cannot be read at all.** Docling needs PyTorch, which is 300 MB the moment a
   PDF arrives — the container would be killed mid-upload. The Documents panel says it is
   unavailable instead, which is the honest failure: refusing a PDF beats accepting one and

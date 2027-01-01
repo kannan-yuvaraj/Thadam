@@ -23,6 +23,7 @@ courtesy against accidental hammering, and the slot count is the real guard.
 
 from __future__ import annotations
 
+import io
 import threading
 import time
 from collections import deque
@@ -51,6 +52,10 @@ _hits: dict[tuple[str, str], deque[float]] = {}
 _hits_lock = threading.Lock()
 
 
+#: 25 megapixels takes about 100 MB to open. Applied on a small host only.
+MAX_PIXELS = 25_000_000
+
+
 async def read_capped(file: UploadFile, cap: int, what: str) -> bytes:
     """Read an upload, refusing it as soon as it passes `cap` bytes."""
     parts: list[bytes] = []
@@ -65,7 +70,22 @@ async def read_capped(file: UploadFile, cap: int, what: str) -> bytes:
         parts.append(chunk)
     if not size:
         raise HTTPException(400, f"the uploaded {what} is empty")
-    return b"".join(parts)
+    data = b"".join(parts)
+    if config.LOW_MEMORY:
+        _refuse_huge_picture(data)
+    return data
+
+
+def _refuse_huge_picture(data: bytes) -> None:
+    """A small file can open into hundreds of megabytes; only its header is read here."""
+    from PIL import Image
+
+    try:
+        width, height = Image.open(io.BytesIO(data)).size
+    except Exception:  # not a picture, or Pillow's own size limit: later checks answer
+        return
+    if width * height > MAX_PIXELS:
+        raise HTTPException(413, f"the picture is {width} x {height}; send a smaller copy")
 
 
 def try_acquire_slot() -> bool:

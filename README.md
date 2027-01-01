@@ -159,7 +159,7 @@ You can look at everything without an account. To record a site visit, use a dem
 - **It finds unusual, not guilty.** Nobody has ever marked which works were a problem, so no computer could honestly claim to detect fraud here.
 - **It misses things.** We hid 904 made-up problems in the data. It caught 69% of them.
 - **The records stop at 26 May 2026.** Anything newer isn't included.
-- **The website forgets.** Anything you record on the [live site](https://thadam-xie2.onrender.com) disappears when it restarts, and it can't read uploaded documents.
+- **The website forgets.** Anything you record on the [live site](https://thadam-xie2.onrender.com) disappears when it restarts, and it can't read text from photos or documents. Your own copy can, once you add a reader: `.venv\Scripts\python -m pip install rapidocr-onnxruntime`.
 - **Don't use the demo accounts for real work.** Their password is printed on this page.
 
 <details>

@@ -34,10 +34,11 @@ services:
       # rather than all fifty positions up front. It changes no answer the service gives.
       - key: MPLADS_LOW_MEMORY
         value: "1"
-      # Photographs are read by RapidOCR, and the screen says so. Surya needs a GPU and a
-      # 1.5 GB model; on this host it would take minutes per photograph.
+      # No photograph reader. Even the small one, RapidOCR, took the live service past 512 MB
+      # and stopped it for everybody, after more than a minute on a single picture. The
+      # screens say so and ask for the work number instead.
       - key: MPLADS_OCR_ENGINES
-        value: rapidocr
+        value: none
       # Document reading needs PyTorch, which would not fit. The Documents panel reports
       # itself unavailable instead of accepting a PDF and killing the container.
       - key: MPLADS_DOCUMENT_OCR

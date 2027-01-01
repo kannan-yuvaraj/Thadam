@@ -24,6 +24,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Uplo
 from fastapi.responses import StreamingResponse
 
 from mplads import submission
+from mplads import config
 from mplads.api import guard
 
 LOGGER = logging.getLogger(__name__)
@@ -218,6 +219,8 @@ def _readers() -> list[dict[str, Any]]:
     }
     out = []
     for name, engine in ocr.ENGINES.items():
+        if name not in config.OCR_IMAGE_ENGINES:  # switched off on this host
+            continue
         try:
             if not engine.available():
                 continue

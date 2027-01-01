@@ -572,8 +572,9 @@ def read(image_path: Path, *, cross_check: bool = True, prefer: str | None = Non
     """
     primary = _engine()
     if prefer:
-        preferred = ENGINES.get(prefer)
-        if preferred is not None and preferred.available():
+        # Only among the readers this host allows: a small one allows none.
+        preferred = next((e for e in _image_engines() if e.name == prefer), None)
+        if preferred is not None:
             primary = preferred
         else:
             LOGGER.info("ocr: preferred reader %r unavailable; using %s",
