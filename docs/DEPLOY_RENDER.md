@@ -40,8 +40,9 @@ When it finishes, the service page shows an address like
 `https://thadam.onrender.com`. **That is the site.** Open it, and sign in with
 `auditor` / `mplads2026` if you want to record a site verification.
 
-After you push to `main`, open the service and click *Manual Deploy → Deploy latest commit*.
-To have Render do it by itself, give it access to the repository under *Account Settings → GitHub*.
+Every time you push to `main`, Render rebuilds and updates the site on its own, in about four
+minutes. If it doesn't, check that the Render app on GitHub may see this repository (*GitHub →
+Settings → Applications → Render*), or click *Manual Deploy* on the service.
 
 ---
 
