@@ -42,8 +42,8 @@ export default function Login() {
         <div className="login-head">
           <Logo size={46} className="login-logo" />
           <div>
-            <div className="login-title">MPLADS Intelligence</div>
-            <div className="login-sub">Office of Public Works Monitoring</div>
+            <div className="login-title">Thadam</div>
+            <div className="login-sub">Student prototype</div>
           </div>
         </div>
 

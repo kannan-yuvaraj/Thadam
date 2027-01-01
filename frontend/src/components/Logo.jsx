@@ -10,7 +10,7 @@
  * reading as a chakra without reproducing one, and three ascending bars for the
  * ledger being monitored. Drawn in `currentColor`, so it inherits its surface.
  */
-export default function Logo({ size = 36, className = "", title = "MPLADS eSAKSHI scheme mark" }) {
+export default function Logo({ size = 36, className = "", title = "Thadam logo" }) {
   const spokes = Array.from({ length: 24 }, (_, i) => i * 15);
   return (
     <svg

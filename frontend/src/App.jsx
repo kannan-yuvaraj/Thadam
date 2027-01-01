@@ -52,7 +52,7 @@ function Sidebar() {
       <NavLink to="/" className="brand">
         <Logo size={38} className="brand-logo" />
         <div>
-          <div className="brand-name">MPLADS Intelligence</div>
+          <div className="brand-name">Thadam</div>
           <div className="brand-sub">{t("shell.brandSub", "Public Works Monitoring")}</div>
         </div>
       </NavLink>
@@ -108,7 +108,7 @@ function ScrollReset() {
 
 /**
  * Name the browser tab after the page, the way a deployed service does — a tab
- * strip of eight identical "MPLADS Intelligence" tabs is the clearest sign of a
+ * strip of eight identical "Thadam" tabs is the clearest sign of a
  * demo. Reads the same route table as the navigation.
  */
 function DocumentTitle() {

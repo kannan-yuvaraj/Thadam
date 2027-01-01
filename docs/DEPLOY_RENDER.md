@@ -12,7 +12,7 @@ waiting for a build.
 
 You need:
 
-* a **GitHub account** — you have one: the project is at `kannan-yuvaraj/Mplad`;
+* a **GitHub account** — you have one: the project is at `kannan-yuvaraj/Thadam`;
 * a **Render account** — sign up at [render.com](https://render.com) with "Sign in with
   GitHub". That is the only account to create.
 
@@ -24,7 +24,7 @@ Nothing has to be installed on your computer.
 
 1. Go to **[dashboard.render.com/blueprints](https://dashboard.render.com/blueprints)** and
    click **New Blueprint Instance**.
-2. Choose the repository **`kannan-yuvaraj/Mplad`**. If Render does not list it, click
+2. Choose the repository **`kannan-yuvaraj/Thadam`**. If Render does not list it, click
    *Configure account* and give Render permission to see it.
 3. Render finds [`render.yaml`](../render.yaml) in the repository and shows you what it is
    about to create: one web service called **thadam**, on the **free** plan. Everything it

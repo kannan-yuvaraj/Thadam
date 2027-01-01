@@ -294,7 +294,7 @@ export function GovFooter() {
             <div>
               <h2>{t("footer.scheme", "The Scheme")}</h2>
               <p>
-                <strong>MPLADS · eSAKSHI</strong>
+                <strong>MPLADS</strong>
                 <br />
                 {t("footer.schemeBody",
                    "Members of Parliament Local Area Development Scheme — keeping an eye on every step of each work, under the Ministry of Statistics and Programme Implementation.")}

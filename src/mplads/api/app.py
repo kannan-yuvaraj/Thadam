@@ -78,7 +78,7 @@ async def lifespan(_: FastAPI):
     ocr.shutdown()
 
 
-app = FastAPI(title="MPLADS Intelligence", version="2.0", lifespan=lifespan)
+app = FastAPI(title="Thadam", version="2.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
 )

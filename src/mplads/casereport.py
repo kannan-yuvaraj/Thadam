@@ -76,7 +76,7 @@ class CaseReport(FPDF):
         self.set_auto_page_break(auto=True, margin=24)
         self.set_margins(18, 16, 18)
         self.set_title(f"Investigation case file {self.work_ref}")
-        self.set_author("MPLADS Intelligence")
+        self.set_author("Thadam")
 
     def header(self) -> None:
         # Both halves get an explicit width. A zero-width cell means "run to the right

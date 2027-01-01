@@ -2,7 +2,7 @@
 
 **SIH 2026 · PS 26102 (MoSPI) · Team Morior Invictus**
 Working folder: `C:\Users\kanna\Downloads\MPLADS - Copy` · Repository:
-[`kannan-yuvaraj/Mplad`](https://github.com/kannan-yuvaraj/Mplad) · Compiled **16 September 2026**
+[`kannan-yuvaraj/Thadam`](https://github.com/kannan-yuvaraj/Thadam) · Compiled **16 September 2026**
 
 Every version in this document was **read out of the installed environment**, not from a
 requirements file and not from memory. Where a thing is planned rather than built it says
@@ -380,7 +380,7 @@ Surya and document reading are both off.
 |---|---|---|
 | **uv** | system | the only way to install into the venv — **it has no pip** |
 | **pytest** | 9.1.1 | 300 passing, 1 skipped (`MPLADS_TEST_SURYA=1` opts the real Surya test in) |
-| **Git** + **Git LFS** | — | `origin` = `kannan-yuvaraj/Mplad`; the old `SomeNobody21112/Thadam` is kept as remote `thadam` |
+| **Git** + **Git LFS** | — | `origin` = `kannan-yuvaraj/Thadam`; the old `SomeNobody21112/Thadam` is kept as remote `thadam` |
 | **Vite** | 5.4.21 | `npm run dev` / `npm run demo` |
 | **Salesforce CLI** | 2.149.9 | deploy and bulk import |
 | **winget** | — | installed llama.cpp |
